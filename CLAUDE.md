@@ -169,4 +169,4 @@ Automation cannot check these; a handoff lists only such checks for me:
 - **Scanning the QR** from across a room, and **how screens read** from there.
 - **Frame rates and sound** on the real host, and **Termux** (`npm start` on the Android phone).
 
-To test: run the server (laptop or Termux), open `/host` on the host device and `/` on the phones, all on the same Wi-Fi with no client isolation or on the phone's hotspot. Test every controller feature on BOTH an iPhone and an Android phone.
+To test: run the server (laptop or Termux), open `/` on the host device and `/controller` on the phones, all on the same Wi-Fi with no client isolation or on the phone's hotspot. Test every controller feature on BOTH an iPhone and an Android phone.

@@ -21,7 +21,7 @@ function darkSquaresIn(svg) {
 }
 
 test('the join link is the controller page with the room code', () => {
-  assert.equal(joinUrl('https://10.60.55.71:3000', 'ZJNW'), 'https://10.60.55.71:3000/?room=ZJNW');
+  assert.equal(joinUrl('https://10.60.55.71:3000', 'ZJNW'), 'https://10.60.55.71:3000/controller?room=ZJNW');
 });
 
 test('the QR code encodes the join link, module by module, inside a 4-module white border', () => {

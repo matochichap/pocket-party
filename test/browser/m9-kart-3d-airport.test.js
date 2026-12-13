@@ -36,7 +36,7 @@ async function startAtSetup(server, chromium, prepare) {
   const roomCode = await startGame(hostPage, { gameId: 'kart-3d', timeoutMs: GAME_START_TIMEOUT });
   const context = await chromium.newContext(devices['Pixel 7 landscape']);
   const anaPage = await context.newPage();
-  await anaPage.goto(`${server.baseUrl}/?room=${roomCode}`);
+  await anaPage.goto(`${server.baseUrl}/controller?room=${roomCode}`);
   await anaPage.fill('#player-name', 'Ana');
   await anaPage.click('#join-button');
   await anaPage.waitForSelector('#kart-setup:not([hidden])');

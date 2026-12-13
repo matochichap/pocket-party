@@ -30,10 +30,10 @@ function request(path, { method = 'GET', headers = {} } = {}) {
 const JAVASCRIPT = 'text/javascript; charset=utf-8';
 
 for (const [path, contentType, bodyIncludes] of [
-  ['/', 'text/html; charset=utf-8', 'controller/main.js'],
-  ['/?room=ABCD', 'text/html; charset=utf-8', 'controller/main.js'],
-  ['/host', 'text/html; charset=utf-8', 'host/main.js'],
-  ['/host/', 'text/html; charset=utf-8', 'host/main.js'],
+  ['/', 'text/html; charset=utf-8', 'host/main.js'],
+  ['/controller', 'text/html; charset=utf-8', 'controller/main.js'],
+  ['/controller/', 'text/html; charset=utf-8', 'controller/main.js'],
+  ['/controller?room=ABCD', 'text/html; charset=utf-8', 'controller/main.js'],
   ['/controller/main.js', JAVASCRIPT, 'MESSAGE_TYPES'],
   ['/controller/style.css', 'text/css; charset=utf-8', 'touch-action'],
   ['/shared/protocol.js', JAVASCRIPT, 'MESSAGE_TYPES'],
@@ -58,13 +58,32 @@ for (const path of [
   '/controller/../server/config.js',
   '/controller/%2e%2e/server/config.js',
   '/controller/missing.js',
-  '/controller',
+  '/host/missing.js',
   '/%E0%A4%A',
 ]) {
   test(`GET ${path} is 404`, async () => {
     assert.equal((await request(path)).status, 404);
   });
 }
+
+// The host page moved from /host to /, so old bookmarks on the host display are sent there.
+for (const [path, location] of [
+  ['/host', '/'],
+  ['/host/', '/'],
+  ['/host?x=1', '/?x=1'],
+]) {
+  test(`GET ${path} redirects to ${location}`, async () => {
+    const response = await request(path);
+    assert.equal(response.status, 302);
+    assert.equal(response.headers.location, location);
+  });
+}
+
+test('the host page\'s own files under /host/ are still served', async () => {
+  const response = await request('/host/index.html');
+  assert.equal(response.status, 200);
+  assert.ok(response.body.includes('host/main.js'));
+});
 
 test('POST is refused with 405', async () => {
   assert.equal((await request('/', { method: 'POST' })).status, 405);

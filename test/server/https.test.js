@@ -65,7 +65,7 @@ test('with a cert, pages are served over https and the socket works over wss', a
   t.after(() => server.stop());
 
   assert.equal(await httpsGet(server.port, '/', cert.certPem), 200);
-  assert.equal(await httpsGet(server.port, '/host', cert.certPem), 200);
+  assert.equal(await httpsGet(server.port, '/controller', cert.certPem), 200);
 
   const host = await connectClient(server.port, { ca: cert.certPem });
   host.send({ type: MESSAGE_TYPES.CREATE_ROOM });

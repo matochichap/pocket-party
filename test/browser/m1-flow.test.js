@@ -70,7 +70,7 @@ for (const { name, engine, device } of CONTROLLER_DEVICES) {
 
     async function openController() {
       const page = await controllerContext.newPage();
-      await page.goto(`${server.baseUrl}/?room=${roomCode}`);
+      await page.goto(`${server.baseUrl}/controller?room=${roomCode}`);
       return page;
     }
 
@@ -91,7 +91,7 @@ for (const { name, engine, device } of CONTROLLER_DEVICES) {
 
     test('the picker has no room; Play opens the input lab\'s room and the join window shows its code, the address and a QR code for the join link', async () => {
       hostMessages = watchServerMessages(hostPage);
-      await hostPage.goto(`${server.baseUrl}/host`);
+      await hostPage.goto(`${server.baseUrl}/`);
       assert.equal(await hostPage.isVisible('#tap-to-start'), true);
       assert.equal(await hostPage.isVisible('#game-picker'), false);
       await saveScreenshot(hostPage, `${name}-1-host-tap-to-start`);
@@ -106,10 +106,10 @@ for (const { name, engine, device } of CONTROLLER_DEVICES) {
       assert.equal(await hostPage.isVisible('#tap-to-start'), false);
       assert.equal(await hostPage.isVisible('#join-window'), true);
       assert.equal(await hostPage.textContent('#join-code'), roomCode);
-      assert.equal(await hostPage.textContent('#join-url'), server.baseUrl);
+      assert.equal(await hostPage.textContent('#join-url'), `${server.baseUrl}/controller`);
 
       const svgBox = await hostPage.locator('#join-qr svg').boundingBox();
-      const { points, dark } = expectedQrModules(`${server.baseUrl}/?room=${roomCode}`, svgBox);
+      const { points, dark } = expectedQrModules(`${server.baseUrl}/controller?room=${roomCode}`, svgBox);
       await waitUntil(
         async () => {
           const drawn = await readDarkPoints(pixelReader, await hostPage.screenshot(), points);

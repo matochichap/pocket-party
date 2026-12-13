@@ -2,7 +2,7 @@
 // players so far, over the running game. Opened by the game session when a game's room opens and by the top
 // bar's Add players button; Done or a click outside the panel closes it. Used by host/game-session.js.
 
-import { qrCodeSvg, joinUrl } from '/host/qr-code.js';
+import { qrCodeSvg, joinUrl, controllerUrl } from '/host/qr-code.js';
 import { displayName, colorText, playersInSlotOrder } from '/host/roster.js';
 import { chipStatusText } from '/host/shell-rules.js';
 
@@ -24,12 +24,12 @@ joinWindow.addEventListener('click', (event) => {
 });
 
 // Called for each game's room, once the server has given it its code. The QR holds the whole join link, so a
-// phone that scans it lands on the join screen with the code filled in; the text shows only the address, short
-// enough to type, and the code above it.
+// phone that scans it lands on the join screen with the code filled in; the text shows only the controller
+// page's address, short enough to type, and the code above it.
 export function setRoomCode(roomCode) {
   document.getElementById('join-qr').innerHTML = qrCodeSvg(joinUrl(location.origin, roomCode));
   document.getElementById('join-code').textContent = roomCode;
-  document.getElementById('join-url').textContent = location.origin;
+  document.getElementById('join-url').textContent = controllerUrl(location.origin);
   // The QR uses this page's own address, and "localhost" only works on this machine, not on the phones.
   const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   document.getElementById('join-lan-warning').hidden = !isLocal;

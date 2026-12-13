@@ -43,7 +43,7 @@ export function watchServerMessages(page) {
 // opens only when a game's Play is clicked (startGame in host-buttons.js). Call watchServerMessages(hostPage)
 // before this to see the messages of the game's room.
 export async function openHost(hostPage, baseUrl) {
-  await hostPage.goto(`${baseUrl}/host`);
+  await hostPage.goto(`${baseUrl}/`);
   await hostPage.click('#tap-to-start-button');
   await hostPage.waitForSelector('#game-picker:not([hidden])');
 }

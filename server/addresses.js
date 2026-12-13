@@ -50,5 +50,5 @@ export function printUrls(config) {
   for (const entry of addresses) {
     console.log(`  ${protocol}://${entry.address}:${config.port}  (${entry.name})`);
   }
-  console.log('Controllers open /   Host display opens /host');
+  console.log('Host display opens /   Controllers open /controller');
 }

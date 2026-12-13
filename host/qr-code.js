@@ -35,7 +35,12 @@ export function qrCodeSvg(text) {
   );
 }
 
+// The controller page's address on this server, short enough to type on a phone.
+export function controllerUrl(origin) {
+  return `${origin}/controller`;
+}
+
 // The link a phone opens to join: the controller page with the room code filled in.
 export function joinUrl(origin, roomCode) {
-  return `${origin}/?room=${roomCode}`;
+  return `${controllerUrl(origin)}?room=${roomCode}`;
 }

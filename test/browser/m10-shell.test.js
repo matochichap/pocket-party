@@ -55,7 +55,7 @@ describe('M10b host shell', () => {
   async function joinPhone(playerName, code = roomCode) {
     const context = await browser.newContext(devices['Pixel 7']);
     const page = await context.newPage();
-    await page.goto(`${server.baseUrl}/?room=${code}`);
+    await page.goto(`${server.baseUrl}/controller?room=${code}`);
     await page.fill('#player-name', playerName);
     await page.click('#join-button');
     await page.waitForSelector('#game-screen:not([hidden])');
@@ -67,7 +67,7 @@ describe('M10b host shell', () => {
   async function tryJoin(code = roomCode) {
     const context = await browser.newContext(devices['Pixel 7']);
     const page = await context.newPage();
-    await page.goto(`${server.baseUrl}/?room=${code}`);
+    await page.goto(`${server.baseUrl}/controller?room=${code}`);
     await page.click('#join-button');
     await page.waitForFunction(() => document.getElementById('join-status').textContent !== 'Joining...');
     const status = await page.textContent('#join-status');
@@ -357,7 +357,7 @@ describe('M10b host shell, the 3D race takes four', () => {
       const context = await browser.newContext(devices['Pixel 7']);
       contexts.push(context);
       const page = await context.newPage();
-      await page.goto(`${server.baseUrl}/?room=${roomCode}`);
+      await page.goto(`${server.baseUrl}/controller?room=${roomCode}`);
       await page.fill('#player-name', playerName);
       await page.click('#join-button');
       await page.waitForSelector('#game-screen:not([hidden])');
@@ -366,7 +366,7 @@ describe('M10b host shell, the 3D race takes four', () => {
     const context = await browser.newContext(devices['Pixel 7']);
     contexts.push(context);
     const page = await context.newPage();
-    await page.goto(`${server.baseUrl}/?room=${roomCode}`);
+    await page.goto(`${server.baseUrl}/controller?room=${roomCode}`);
     await page.click('#join-button');
     await page.waitForFunction(() => document.getElementById('join-status').textContent !== 'Joining...');
     assert.equal(await page.textContent('#join-status'), 'That room is full.');

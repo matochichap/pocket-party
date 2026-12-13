@@ -35,7 +35,7 @@ describe('M5a game framework', () => {
     const context = await browser.newContext(devices['Pixel 7']);
     const page = await context.newPage();
     const messages = watchServerMessages(page);
-    await page.goto(`${server.baseUrl}/?room=${code}`);
+    await page.goto(`${server.baseUrl}/controller?room=${code}`);
     await page.fill('#player-name', playerName);
     await page.click('#join-button');
     await page.waitForSelector('#pad-screen', { state: 'visible' });
