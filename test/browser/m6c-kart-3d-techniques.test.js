@@ -47,7 +47,7 @@ describe('M6c 3D techniques', () => {
         player.sentButtons.push(`${message.input.button} ${message.input.pressed ? 'down' : 'up'}`);
       }
     }));
-    await page.goto(`${server.baseUrl}/?room=${roomCode}`);
+    await page.goto(`${server.baseUrl}/controller?room=${roomCode}`);
     await page.fill('#player-name', playerName);
     await page.click('#join-button');
     await page.waitForSelector('#kart-setup:not([hidden])');

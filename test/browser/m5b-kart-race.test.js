@@ -58,7 +58,7 @@ describe('M5b 2D kart race', () => {
     player.page = await player.context.newPage();
     player.messages = watchServerMessages(player.page);
     player.touch = await openTouchscreen(player.page);
-    await player.page.goto(`${server.baseUrl}/?room=${roomCode}`);
+    await player.page.goto(`${server.baseUrl}/controller?room=${roomCode}`);
   }
 
   // The next CONTROLLER_STATE this player gets whose view passes `check`.

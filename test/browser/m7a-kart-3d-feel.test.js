@@ -36,7 +36,7 @@ describe('M7a 3D feel', () => {
     const page = await context.newPage();
     page.on('pageerror', (error) => pageErrors.push(error));
     const player = { page, name: playerName };
-    await page.goto(`${server.baseUrl}/?room=${roomCode}`);
+    await page.goto(`${server.baseUrl}/controller?room=${roomCode}`);
     await page.fill('#player-name', playerName);
     await page.click('#join-button');
     await page.waitForSelector('#kart-setup:not([hidden])');

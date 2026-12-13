@@ -51,7 +51,7 @@ describe('M7d2 3D kit on the Test track', () => {
     const context = await chromium.newContext(devices['Pixel 7 landscape']);
     ana = await context.newPage();
     ana.on('pageerror', (error) => pageErrors.push(error));
-    await ana.goto(`${server.baseUrl}/?room=${roomCode}`);
+    await ana.goto(`${server.baseUrl}/controller?room=${roomCode}`);
     await ana.fill('#player-name', 'Ana');
     await ana.click('#join-button');
     await ana.waitForSelector('#kart-setup:not([hidden])');

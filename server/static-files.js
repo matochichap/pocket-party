@@ -10,11 +10,18 @@ const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 // Only these top-level folders are public. Everything else (server/, node_modules/, certs) is not.
 const PUBLIC_FOLDERS = ['controller', 'host', 'shared', 'assets'];
 
-// Short URLs people type by hand.
+// Short URLs people type by hand. The host display opens the bare address; phones open /controller.
 const PAGE_ALIASES = {
-  '/': '/controller/index.html',
-  '/host': '/host/index.html',
-  '/host/': '/host/index.html',
+  '/': '/host/index.html',
+  '/controller': '/controller/index.html',
+  '/controller/': '/controller/index.html',
+};
+
+// Old short URLs that moved. The host page used to live at /host, so a saved bookmark or home-screen icon on
+// the host display is sent to / instead of a 404.
+const REDIRECTS = {
+  '/host': '/',
+  '/host/': '/',
 };
 
 const CONTENT_TYPES = {
@@ -38,6 +45,14 @@ export function handleStaticRequest(request, response) {
     return;
   }
 
+  const redirectTarget = findRedirect(request.url);
+  if (redirectTarget) {
+    // 302, not 301: browsers keep a 301 forever, so a later change to these paths would never reach them.
+    response.writeHead(302, { Location: redirectTarget });
+    response.end();
+    return;
+  }
+
   const filePath = resolvePublicPath(request.url);
   if (!filePath) {
     sendText(response, 404, 'Not found');
@@ -51,6 +66,13 @@ export function handleStaticRequest(request, response) {
     }
     sendFile(request, response, filePath, stats);
   });
+}
+
+// The path a moved URL now lives at, keeping its query string (so /host?x=1 goes to /?x=1), or null.
+function findRedirect(requestUrl) {
+  const url = new URL(requestUrl, 'http://localhost');
+  const target = REDIRECTS[url.pathname];
+  return target ? target + url.search : null;
 }
 
 // Turns a request URL into an absolute file path, or null if it is not a public file.

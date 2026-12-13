@@ -68,7 +68,7 @@ describe('M5c 2D race setup screen and control styles', () => {
   async function openPlayerPage(player) {
     player.page = await player.context.newPage();
     player.messages = watchServerMessages(player.page);
-    await player.page.goto(`${server.baseUrl}/?room=${roomCode}`);
+    await player.page.goto(`${server.baseUrl}/controller?room=${roomCode}`);
   }
 
   async function nextView(player, check) {

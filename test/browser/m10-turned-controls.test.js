@@ -27,7 +27,7 @@ describe('M10 kart controls on a portrait phone', () => {
     const context = await browser.newContext(devices['Pixel 7']);
     const page = await context.newPage();
     const touch = await openTouchscreen(page);
-    await page.goto(`${server.baseUrl}/?room=${roomCode}`);
+    await page.goto(`${server.baseUrl}/controller?room=${roomCode}`);
     await page.fill('#player-name', playerName);
     await page.click('#join-button');
     await page.waitForSelector('#kart-setup', { state: 'visible' });

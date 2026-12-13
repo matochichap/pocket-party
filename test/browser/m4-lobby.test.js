@@ -59,7 +59,7 @@ for (const { name, engine, device } of CONTROLLER_DEVICES) {
 
     async function openPlayer(context) {
       const page = await context.newPage();
-      await page.goto(`${server.baseUrl}/?room=${roomCode}`);
+      await page.goto(`${server.baseUrl}/controller?room=${roomCode}`);
       return page;
     }
 
@@ -158,7 +158,7 @@ for (const { name, engine, device } of CONTROLLER_DEVICES) {
         dialogs += 1;
         return dialog.dismiss();
       });
-      await page.goto(`${server.baseUrl}/`);
+      await page.goto(`${server.baseUrl}/controller`);
       await page.fill('#room-code', roomCode.toLowerCase());
       await page.click('#join-button');
       await page.waitForSelector('#pad-screen', { state: 'visible' });
@@ -231,7 +231,7 @@ for (const { name, engine, device } of CONTROLLER_DEVICES) {
       await ana.page.close();
       ana.page = await ana.context.newPage();
       const sockets = await routeSockets(ana.page);
-      await ana.page.goto(`${server.baseUrl}/?room=${roomCode}`);
+      await ana.page.goto(`${server.baseUrl}/controller?room=${roomCode}`);
       await ana.page.waitForSelector('#pad-screen', { state: 'visible' });
       await nextAbout(MESSAGE_TYPES.PLAYER_RECONNECTED, ana.playerId);
 
@@ -248,7 +248,7 @@ for (const { name, engine, device } of CONTROLLER_DEVICES) {
       await ana.page.close();
       ana.page = await ana.context.newPage();
       const sockets = await routeSockets(ana.page);
-      await ana.page.goto(`${server.baseUrl}/?room=${roomCode}`);
+      await ana.page.goto(`${server.baseUrl}/controller?room=${roomCode}`);
       await ana.page.waitForSelector('#pad-screen', { state: 'visible' });
       await nextAbout(MESSAGE_TYPES.PLAYER_RECONNECTED, ana.playerId);
 
@@ -320,7 +320,7 @@ describe('M4 grace period', () => {
   test('a player who stays away past the grace period loses the slot and is told on return', async () => {
     const context = await browser.newContext(devices['Pixel 7']);
     const page = await context.newPage();
-    await page.goto(`${server.baseUrl}/?room=${roomCode}`);
+    await page.goto(`${server.baseUrl}/controller?room=${roomCode}`);
     await page.click('#join-button');
     await page.waitForSelector('#pad-screen', { state: 'visible' });
     const { playerId } = await hostMessages.nextOfType(MESSAGE_TYPES.PLAYER_JOINED);
@@ -329,7 +329,7 @@ describe('M4 grace period', () => {
     assert.equal((await hostMessages.nextOfType(MESSAGE_TYPES.PLAYER_LEFT, 40000)).playerId, playerId);
 
     const back = await context.newPage();
-    await back.goto(`${server.baseUrl}/?room=${roomCode}`);
+    await back.goto(`${server.baseUrl}/controller?room=${roomCode}`);
     await waitUntil(async () => /away too long/.test(await back.textContent('#join-status')), {
       message: 'the phone to say its place was given up',
     });
@@ -343,7 +343,7 @@ describe('M4 grace period', () => {
     const context = await browser.newContext(devices['Pixel 7']);
     const page = await context.newPage();
     const sockets = await routeSockets(page);
-    await page.goto(`${server.baseUrl}/?room=${roomCode}`);
+    await page.goto(`${server.baseUrl}/controller?room=${roomCode}`);
     await page.click('#join-button');
     await page.waitForSelector('#pad-screen', { state: 'visible' });
     const { playerId } = await hostMessages.nextOfType(MESSAGE_TYPES.PLAYER_JOINED);

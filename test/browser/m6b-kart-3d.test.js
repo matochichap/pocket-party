@@ -68,7 +68,7 @@ describe('M6b 3D driving', () => {
   async function tryToJoin() {
     const context = await chromium.newContext(devices['Pixel 7 landscape']);
     const page = await context.newPage();
-    await page.goto(`${server.baseUrl}/?room=${roomCode}`);
+    await page.goto(`${server.baseUrl}/controller?room=${roomCode}`);
     await page.click('#join-button');
     await page.waitForFunction(() => document.getElementById('join-status').textContent !== 'Joining...');
     const status = await page.textContent('#join-status');
@@ -80,7 +80,7 @@ describe('M6b 3D driving', () => {
   async function openPlayerPage(player) {
     player.page = await player.context.newPage();
     player.messages = watchServerMessages(player.page);
-    await player.page.goto(`${server.baseUrl}/?room=${roomCode}`);
+    await player.page.goto(`${server.baseUrl}/controller?room=${roomCode}`);
   }
 
   async function nextView(player, check) {

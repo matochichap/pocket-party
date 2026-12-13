@@ -59,7 +59,7 @@ for (const { name, engine, device, platform } of CONTROLLER_DEVICES) {
       if (permissionAnswer) {
         await page.addInitScript(stubTiltPermission, permissionAnswer);
       }
-      await page.goto(`${server.baseUrl}/?room=${roomCode}`);
+      await page.goto(`${server.baseUrl}/controller?room=${roomCode}`);
       await page.waitForSelector('#pad-screen', { state: 'visible' });
       const { playerId } = await nextFromTested(MESSAGE_TYPES.PLAYER_RECONNECTED);
       const deviceInfo = await nextFromTested(MESSAGE_TYPES.DEVICE_INFO);
@@ -85,7 +85,7 @@ for (const { name, engine, device, platform } of CONTROLLER_DEVICES) {
     // Joins `context`'s phone to the lab's room and returns its page and playerId.
     async function joinRoom(context) {
       const page = await context.newPage();
-      await page.goto(`${server.baseUrl}/?room=${roomCode}`);
+      await page.goto(`${server.baseUrl}/controller?room=${roomCode}`);
       await page.click('#join-button');
       await page.waitForSelector('#pad-screen', { state: 'visible' });
       const { playerId } = await hostMessages.nextOfType(MESSAGE_TYPES.PLAYER_JOINED);

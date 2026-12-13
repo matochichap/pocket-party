@@ -62,7 +62,7 @@ for (const { name, engine, device } of CONTROLLER_DEVICES) {
 
     test('over plain HTTP on the LAN IP, the controller is not a secure context and has no tilt or Wake Lock', async () => {
       const page = await controllerContext.newPage();
-      await page.goto(`http://${lanAddress}:${plainServer.port}/`);
+      await page.goto(`http://${lanAddress}:${plainServer.port}/controller`);
       const info = await readDeviceInfo(page);
       assert.equal(info['Secure context'], 'false');
       assert.equal(info['Tilt API'], 'missing');
@@ -83,7 +83,7 @@ for (const { name, engine, device } of CONTROLLER_DEVICES) {
 
       const page = await controllerContext.newPage();
       const controllerSocketUrl = firstSocketUrl(page);
-      await page.goto(`${origin}/?room=${roomCode}`);
+      await page.goto(`${origin}/controller?room=${roomCode}`);
       const info = await readDeviceInfo(page);
       assert.equal(info['Secure context'], 'true');
       assert.equal(info['Tilt API'], 'present');
